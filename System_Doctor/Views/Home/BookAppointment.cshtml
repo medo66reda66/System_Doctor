@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Doctor>
+    @{
+    ViewData["Title"] = "Book Appointment";
+}
+<div class="container">
+   <h1 style=" display: flex;justify-content: center;align-items: center;  display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;               
+    font-size: 48px;                
+    font-family: 'Poppins', sans-serif;
+   color: #00aaff;
+    text-transform: uppercase;      
+    letter-spacing: 3px;            
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    margin: 30px 0;">
+    Book Appointment
+    </h1>
+
+    <form method="get" asp-controller="Home" asp-action="BookAppointment" class="mb-4" >
+     <div class="row">
+        @* name doctor *@
+        <div class="col-md-2">
+            <select name="name" class="form-control">
+                <option value="">--Select name </option>
+                @foreach (var item in Model)
+                {
+                    <option value="@item.Name">@item.Name</option>
+                }
+            </select>
+        </div>
+        @* Specialization doctor *@
+        <div class="col-md-2">
+            <select name="Specialization" class="form-control">
+                <option value="">--Select Specialization </option>
+                @foreach (var item in Model)
+                {
+                    <option value="@item.Specialization">@item.Specialization</option>
+                }
+            </select>
+        </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success w-100">Filter</button>
+            </div>
+     </div>
+    </form>
+
+    <div class="row">
+       @foreach (var item in Model)
+         {
+           <div class="col-md-4 mb-4">
+               <div class="card">
+                  <img class="card-img" src="~/images/@item.ImageUrl" style="width: auto; height: auto;" alt="Doctor Image">
+                    <div class="card-body">
+                    <h5 class="card-title"><b> DR.@item.Name</b></h5>
+                    <p class="card-text"><u>Specialization:</u> <b>@item.Specialization</b></p>
+                        <a asp-controller="Home" asp-action="Doctorbook" asp-route-id="@item.Id"
+                           class="btn btn-primary">Book Appointment</a>
+                    </div>
+               </div>
+           </div>
+         }
+    </div>
+</div>
+
+<div>
+    <footer class="bg-dark text-white text-center p-4 mt-5">
+        <div class="container">
+            <h5>تواصل معنا</h5>
+            <p class="mb-2">📞  +20 112 081 102  | ✉️  info@hospital.com</p>
+
+            <!-- Social Media Icons -->
+            <div class="mb-3">
+                <a href="https://facebook.com" target="_blank" class="text-white me-3">
+                    <i class="bi bi-facebook" style="font-size: 1.5rem;"></i>
+                </a>
+                <a href="https://wa.me/20123456789" target="_blank" class="text-white me-3">
+                    <i class="bi bi-whatsapp" style="font-size: 1.5rem;"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="text-white">
+                    <i class="bi bi-instagram" style="font-size: 1.5rem;"></i>
+                </a>
+            </div>
+
+            <p class="mb-0">© 2025 Our Hospital.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</div>
+
+
+

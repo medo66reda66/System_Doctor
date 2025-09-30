@@ -1,0 +1,68 @@
+﻿@model DrPatiantVM
+
+
+@{
+    ViewData["Title"] = "Reservations Management";
+}
+
+
+<h1 style=" text-align: center;
+    color: #00aaff;;
+    font-family: 'Poppins', sans-serif;">
+        Reservations Management
+ </h1>
+<div class="container my-5">
+    <table class="table table-hover table-bordered text-center shadow-lg rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient Name</th>
+                <th>Appointment Date</th>
+                <th>Appointment Time</th>
+                <th>Doctor Name</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Patients)
+            {
+                <tr>
+                    <td>@item.PatientName</td>
+                    <td>@item.AppointmentDate</td>
+                    <td>@item.AppointmentTime</td>
+                    <td>@item.Doctor.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .table {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        color: white;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease-in-out;
+    }
+
+        tbody tr:hover {
+            background-color: #f1f9ff;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+    td {
+        vertical-align: middle;
+        font-weight: 500;
+    }
+</style>

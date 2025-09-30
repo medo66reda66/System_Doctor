@@ -1,0 +1,195 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* site.css — Global styles for "انبهار" hospital page */
+/* RTL-friendly + modern look + subtle animations + accessible fallback */
+
+:root {
+    --bg1: #0f1724; /* deep navy */
+    --bg2: #0b1220; /* darker */
+    --accent1: #0dd3b8; /* mint */
+    --accent2: #6ad1ff; /* light blue */
+    --muted: #b9c3ce;
+    --card: rgba(255,255,255,0.04);
+    --glass: rgba(255,255,255,0.06);
+    --radius: 14px;
+    --max-width: 920px;
+    --glass-border: rgba(255,255,255,0.06);
+    --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    --glass-blur: 8px;
+}
+
+/* better for Arabic pages */
+html, body {
+    height: 100%;
+    margin: 0;
+    direction: rtl;
+    font-family: "Segoe UI", Tahoma, system-ui, -apple-system, "Helvetica Neue", Arial, "Cairo", "Tajawal", sans-serif;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(13,211,184,0.06), transparent 6%), radial-gradient(1000px 500px at 90% 90%, rgba(106,209,255,0.04), transparent 6%), linear-gradient(180deg, var(--bg1), var(--bg2));
+    color: #e6f0f6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* central container */
+.text-center {
+    max-width: var(--max-width);
+    margin: 48px auto;
+    padding: 34px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: calc(var(--radius) + 6px);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    position: relative;
+    overflow: hidden;
+}
+
+    /* decorative animated glow */
+    .text-center::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        inset: -40% -20% auto -20%;
+        height: 220%;
+        background: radial-gradient(circle at 20% 10%, rgba(13,211,184,0.06), transparent 8%), radial-gradient(circle at 80% 90%, rgba(106,209,255,0.05), transparent 8%);
+        transform: rotate(8deg);
+        animation: floatSlow 12s linear infinite;
+        mix-blend-mode: screen;
+        opacity: 0.9;
+    }
+
+/* headline */
+.display-4 {
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    margin: 0 0 8px 0;
+    letter-spacing: 0.6px;
+    line-height: 1.05;
+    font-weight: 700;
+    text-shadow: 0 6px 24px rgba(13,211,184,0.06);
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* lead paragraphs */
+.text-center p {
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+/* stylized list-group */
+.list-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0 8px 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* each item becomes a glass-card */
+.list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+    transition: transform 240ms cubic-bezier(.2,.9,.2,1), box-shadow 240ms;
+    cursor: default;
+    font-weight: 600;
+    color: #e6f0f6;
+}
+
+    /* icon before each item (using Unicode medical cross + subtle accent) */
+    .list-group-item::before {
+        content: "\2695"; /* medical symbol ⚕ */
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 36px;
+        min-height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(13,211,184,0.14), rgba(106,209,255,0.08));
+        color: rgba(13,211,184,0.95);
+        font-size: 18px;
+        box-shadow: 0 6px 16px rgba(13,211,184,0.06);
+    }
+
+    /* hover/active */
+    .list-group-item:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 18px 40px rgba(2,6,23,0.7);
+    }
+
+/* call-to-action link style (if you add a button or link) */
+.cta {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #07202a;
+    box-shadow: 0 12px 30px rgba(13,211,184,0.08);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* subtle micro-animations for headline and container */
+@keyframes floatSlow {
+    0% {
+        transform: translateY(0) rotate(8deg);
+    }
+
+    50% {
+        transform: translateY(-14px) rotate(8deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(8deg);
+    }
+}
+
+/* glowing pulse for the heading occasionally */
+@keyframes glowPulse {
+    0% {
+        text-shadow: 0 6px 24px rgba(13,211,184,0.06);
+    }
+
+  

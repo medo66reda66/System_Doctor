@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - System_Doctor</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/System_Doctor.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg custom-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand logo-text" asp-area="" asp-controller="Home" asp-action="Index">
+                    🏥 System_Doctor
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="btn-nav" asp-area="" asp-controller="Home" asp-action="BookAppointment">
+                                Book an Appointment
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn-nav" asp-area="" asp-controller="Home" asp-action="Viewreservations">
+                                Reservations Management
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <style>
+        /* Navbar container */
+        .custom-navbar {
+            background: linear-gradient(135deg, #00aaff, #0066cc);
+            padding: 12px 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 0 0 18px 18px;
+        }
+
+        /* Logo */
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: white !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease;
+        }
+
+            .logo-text:hover {
+                transform: scale(1.05);
+                text-shadow: 0 0 8px rgba(255,255,255,0.6);
+            }
+
+        /* Buttons in navbar */
+        .btn-nav {
+            background: white;
+            color: #0066cc !important;
+            padding: 8px 20px;
+            margin-left: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+            .btn-nav:hover {
+                background: #004080;
+                color: white !important;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            }
+
+            .btn-nav:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            }
+
+        /* Responsive tweaks */
+         (max-width: 768px) {
+            .btn-nav
+
+        {
+            display: block;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        }
+    </style>
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - System_Doctor - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
