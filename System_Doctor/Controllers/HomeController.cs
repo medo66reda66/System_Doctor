@@ -64,7 +64,7 @@ namespace System_Doctor.Controllers
             _db.Patients.Add(pat);
             _db.SaveChanges();
 
-            return NoContent();
+            return RedirectToAction(nameof(Index));
         }
         public IActionResult Viewreservations()
         {
@@ -72,10 +72,6 @@ namespace System_Doctor.Controllers
             return View(patients.ToList());
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+      
     }
 }
